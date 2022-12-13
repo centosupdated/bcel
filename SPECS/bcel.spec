@@ -1,6 +1,6 @@
 Name:           bcel
 Version:        5.2
-Release:        18%{?dist}
+Release:        19%{?dist}
 Epoch:          0
 Summary:        Byte Code Engineering Library
 License:        ASL 2.0
@@ -9,6 +9,7 @@ Source0:        http://archive.apache.org/dist/commons/bcel/source/bcel-5.2-src.
 # Upstream uses Maven 1, which is not available in Fedora.
 # The following is upstream project.xml converted to Maven 2/3.
 Source1:        %{name}-pom.xml
+Patch1:         0001-CVE-2022-42920.patch
 BuildArch:      noarch
 
 BuildRequires:  maven-local
@@ -40,6 +41,7 @@ This package provides %{summary}.
 
 %prep
 %setup -q
+%patch1 -p1
 cp -p %{SOURCE1} pom.xml
 %mvn_alias : bcel:
 %mvn_file : %{name}
@@ -58,6 +60,10 @@ cp -p %{SOURCE1} pom.xml
 %doc LICENSE.txt NOTICE.txt
 
 %changelog
+* Thu Dec 01 2022 Mikolaj Izdebski <mizdebsk@redhat.com> - 0:5.2-19
+- Fix arbitrary bytecode produced via out-of-bounds writing
+- Resolves: CVE-2022-42920
+
 * Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 05.2-18
 - Mass rebuild 2013-12-27
 
